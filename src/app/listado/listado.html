@@ -1,0 +1,45 @@
+<div class="container mt-4">
+  <div class="card">
+    <div class="card-header bg-primary text-white">
+      <h3>Componente de listado</h3>
+    </div>
+
+    <div class="card-body">
+      <p><strong>Nombre:</strong> {{ nombre }}</p>
+      <p><strong>Descripción:</strong> {{ descripcion }}</p>
+
+      <form>
+        <div class="mb-3">
+          <label class="form-label">Nuevo elemento</label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Escriba un elemento"
+            #nuevoElemento
+          >
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-success"
+          (click)="agregarElemento(nuevoElemento.value)"
+        >
+          Agregar
+        </button>
+      </form>
+
+      <hr>
+
+      <h5>Listado de elementos</h5>
+
+      <ul class="list-group">
+        <li
+          class="list-group-item"
+          *ngFor="let elemento of elementos"
+        >
+          {{ elemento }}
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
